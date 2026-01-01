@@ -12,6 +12,7 @@ import {
   Timer,
   Zap
 } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 const features = [
   {
@@ -77,40 +78,43 @@ const FeaturesSection = () => {
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px]" />
 
       <div className="container relative z-10 px-4 md:px-6">
-        <div className="max-w-4xl mx-auto text-center mb-16">
-          <h2 className="font-heading font-bold text-3xl md:text-5xl mb-6">
-            Everything You Need for
-            <span className="text-gradient"> Mental Wellness</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive suite of features designed to support your cognitive 
-            health throughout the day.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <h2 className="font-heading font-bold text-3xl md:text-5xl mb-6">
+              Everything You Need for
+              <span className="text-gradient"> Mental Wellness</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              A comprehensive suite of features designed to support your cognitive 
+              health throughout the day.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Features grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {features.map((feature, index) => (
-            <div
-              key={feature.title}
-              className="group relative p-6 rounded-2xl bg-card-gradient border border-border/50 hover:border-primary/30 transition-all duration-300 hover:-translate-y-1"
-            >
-              {/* Category badge */}
-              <div className="absolute top-4 right-4">
-                <span className="text-xs text-muted-foreground/60 font-medium">
-                  {feature.category}
-                </span>
-              </div>
+            <ScrollReveal key={feature.title} delay={index * 0.05}>
+              <div
+                className="group relative p-6 rounded-2xl bg-card-gradient border border-border/50 hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 h-full"
+              >
+                {/* Category badge */}
+                <div className="absolute top-4 right-4">
+                  <span className="text-xs text-muted-foreground/60 font-medium">
+                    {feature.category}
+                  </span>
+                </div>
 
-              {/* Icon */}
-              <div className="mb-4 p-3 rounded-xl bg-primary/10 w-fit group-hover:bg-primary/20 transition-colors">
-                <feature.icon className="w-6 h-6 text-primary" />
-              </div>
+                {/* Icon */}
+                <div className="mb-4 p-3 rounded-xl bg-primary/10 w-fit group-hover:bg-primary/20 transition-colors">
+                  <feature.icon className="w-6 h-6 text-primary" />
+                </div>
 
-              {/* Content */}
-              <h3 className="font-heading font-semibold text-lg mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm">{feature.description}</p>
-            </div>
+                {/* Content */}
+                <h3 className="font-heading font-semibold text-lg mb-2">{feature.title}</h3>
+                <p className="text-muted-foreground text-sm">{feature.description}</p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

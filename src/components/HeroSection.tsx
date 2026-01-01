@@ -1,8 +1,13 @@
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import BrainWaveAnimation from "./BrainWaveAnimation";
+import WaitlistForm from "./WaitlistForm";
+import { Button } from "@/components/ui/button";
 
 const HeroSection = () => {
+  const scrollToDemo = () => {
+    document.getElementById("demo-section")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero-gradient pt-20">
       {/* Ambient glow effects */}
@@ -37,13 +42,10 @@ const HeroSection = () => {
             Get gentle break recommendations based on your actual brain state, not generic timers.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 animate-fade-up" style={{ animationDelay: "0.3s" }}>
-            <Button variant="hero" size="xl">
-              Get Early Access
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-            <Button variant="heroOutline" size="xl">
+          {/* Waitlist Form */}
+          <div className="flex flex-col items-center justify-center gap-4 pt-4 animate-fade-up" style={{ animationDelay: "0.3s" }}>
+            <WaitlistForm variant="hero" />
+            <Button variant="heroOutline" size="lg" onClick={scrollToDemo}>
               Watch Demo
             </Button>
           </div>

@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import ProblemSection from "@/components/ProblemSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import FeaturesSection from "@/components/FeaturesSection";
+import InteractiveDemo from "@/components/InteractiveDemo";
 import AppPreviewSection from "@/components/AppPreviewSection";
 import PrivacySection from "@/components/PrivacySection";
 import CTASection from "@/components/CTASection";
@@ -16,6 +17,9 @@ const Index = () => {
       <ProblemSection />
       <HowItWorksSection />
       <FeaturesSection />
+      <div id="demo-section">
+        <InteractiveDemo />
+      </div>
       <AppPreviewSection />
       <PrivacySection />
       <CTASection />
